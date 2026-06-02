@@ -1,0 +1,6 @@
+dist
+node_modules
+coverage
+*.zip
+package-lock.json
+public/sw.js

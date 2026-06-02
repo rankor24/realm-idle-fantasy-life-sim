@@ -1,0 +1,45 @@
+
+import { Item, ItemType, GatheringNodeDef } from '../../types';
+
+export const HUNTING_ITEMS: Record<string, Item> = {
+  'butterfly_wing': { id: 'butterfly_wing', name: 'Butterfly Wing', type: ItemType.RESOURCE, value: 1, description: 'Fragile and pretty.' },
+  'cricket': { id: 'cricket', name: 'Cricket', type: ItemType.RESOURCE, value: 1, description: 'Chirping bug.' },
+  'sparrow_feather': { id: 'sparrow_feather', name: 'Sparrow Feather', type: ItemType.RESOURCE, value: 1, description: 'Small brown feather.' },
+  'feathers': { id: 'feathers', name: 'Feathers', type: ItemType.RESOURCE, value: 1, description: 'Useful for fletching.' },
+  'beetle_shell': { id: 'beetle_shell', name: 'Beetle Shell', type: ItemType.RESOURCE, value: 2, description: 'Hard carapace.' },
+  'raw_chicken': { id: 'raw_chicken', name: 'Raw Chicken', type: ItemType.RESOURCE, value: 3, description: 'Bird meat.' },
+  'frog_legs': { id: 'frog_legs', name: 'Frog Legs', type: ItemType.RESOURCE, value: 4, description: 'Delicacy.' },
+  'frog_leather': { id: 'frog_leather', name: 'Frog Skin', type: ItemType.RESOURCE, value: 4, description: 'Slimy skin.' },
+  'rat_tail': { id: 'rat_tail', name: 'Rat Tail', type: ItemType.RESOURCE, value: 2, description: 'Proof of a pest problem solved.' },
+  'raw_meat': { id: 'raw_meat', name: 'Raw Meat', type: ItemType.RESOURCE, value: 5, description: 'Needs cooking.' },
+  'rabbit_fur': { id: 'rabbit_fur', name: 'Rabbit Fur', type: ItemType.RESOURCE, value: 5, description: 'Soft fur.' },
+  'lizard_scales': { id: 'lizard_scales', name: 'Lizard Scales', type: ItemType.RESOURCE, value: 6, description: 'Tough small scales.' },
+  'snake_skin': { id: 'snake_skin', name: 'Snake Skin', type: ItemType.RESOURCE, value: 10, description: 'Patterned scales.' },
+  'ferret_fur': { id: 'ferret_fur', name: 'Ferret Fur', type: ItemType.RESOURCE, value: 12, description: 'Long soft fur.' },
+  'animal_hide': { id: 'animal_hide', name: 'Animal Hide', type: ItemType.RESOURCE, value: 8, description: 'Can be tanned into leather.' },
+  'red_chinchompa': { id: 'red_chinchompa', name: 'Red Chinchompa', type: ItemType.RESOURCE, value: 15, description: 'Volatile creature.' },
+  'wolf_pelt': { id: 'wolf_pelt', name: 'Wolf Pelt', type: ItemType.RESOURCE, value: 20, description: 'Warm and valuable.' },
+  'bear_fur': { id: 'bear_fur', name: 'Bear Fur', type: ItemType.RESOURCE, value: 45, description: 'Thick protection.' },
+  'dragon_scale': { id: 'dragon_scale', name: 'Dragon Scale', type: ItemType.RESOURCE, value: 200, description: 'Impervious to heat.' },
+  'bones': { id: 'bones', name: 'Bones', type: ItemType.RESOURCE, value: 2, description: 'Spooky.' },
+};
+
+export const HUNTING_NODES: GatheringNodeDef[] = [
+  { id: 'hunt_butterfly', name: 'Catch Butterfly', levelReq: 1, item: 'butterfly_wing', xp: 4, interval: 2000, riskDamage: 0 },
+  { id: 'hunt_cricket', name: 'Catch Cricket', levelReq: 1, item: 'cricket', xp: 5, interval: 2200, riskDamage: 0 },
+  { id: 'hunt_sparrow', name: 'Snare Sparrow', levelReq: 2, item: 'sparrow_feather', xp: 6, interval: 2400, riskDamage: 0 },
+  { id: 'hunt_chicken', name: 'Catch Chicken', levelReq: 3, item: 'feathers', xp: 8, interval: 2500, riskDamage: 0 },
+  { id: 'hunt_beetle', name: 'Catch Beetles', levelReq: 4, item: 'beetle_shell', xp: 10, interval: 2800, riskDamage: 0 },
+  { id: 'hunt_rat', name: 'Trap Rats', levelReq: 5, item: 'rat_tail', xp: 12, interval: 3000, riskDamage: 1, riskChance: 0.05 },
+  { id: 'hunt_frog', name: 'Catch Frogs', levelReq: 7, item: 'frog_legs', xp: 15, interval: 3200, riskDamage: 0 },
+  { id: 'hunt_rabbit', name: 'Snare Rabbits', levelReq: 10, item: 'raw_meat', xp: 20, interval: 4000, riskDamage: 0 },
+  { id: 'hunt_snake', name: 'Hunt Snakes', levelReq: 15, item: 'snake_skin', xp: 25, interval: 4500, riskDamage: 3, riskChance: 0.1 },
+  { id: 'hunt_lizard', name: 'Track Lizards', levelReq: 20, item: 'lizard_scales', xp: 30, interval: 5000, riskDamage: 2, riskChance: 0.1 },
+  { id: 'hunt_ferret', name: 'Trap Ferrets', levelReq: 25, item: 'ferret_fur', xp: 40, interval: 6000, riskDamage: 2, riskChance: 0.1 },
+  { id: 'hunt_fox', name: 'Hunt Foxes', levelReq: 30, item: 'animal_hide', xp: 50, interval: 7000, riskDamage: 4, riskChance: 0.1 },
+  { id: 'hunt_boar', name: 'Hunt Boars', levelReq: 40, item: 'raw_meat', xp: 75, interval: 9000, riskDamage: 8, riskChance: 0.2 },
+  { id: 'hunt_chinchompa', name: 'Chinchompas', levelReq: 50, item: 'red_chinchompa', xp: 100, interval: 8000, riskDamage: 10, riskChance: 0.2 },
+  { id: 'hunt_wolf', name: 'Hunt Wolves', levelReq: 60, item: 'wolf_pelt', xp: 150, interval: 11000, riskDamage: 15, riskChance: 0.25 },
+  { id: 'hunt_bear', name: 'Hunt Bears', levelReq: 75, item: 'bear_fur', xp: 250, interval: 14000, riskDamage: 25, riskChance: 0.3 },
+  { id: 'hunt_dragon', name: 'Hunt Dragons', levelReq: 90, item: 'dragon_scale', xp: 500, interval: 25000, riskDamage: 50, riskChance: 0.4 },
+];

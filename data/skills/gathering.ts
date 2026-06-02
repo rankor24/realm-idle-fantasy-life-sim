@@ -1,0 +1,48 @@
+
+import { Item, ItemType, GatheringNodeDef } from '../../types';
+
+export const GATHERING_ITEMS: Record<string, Item> = {
+  'pebble': { id: 'pebble', name: 'Shiny Pebble', type: ItemType.RESOURCE, value: 1, description: 'Just a nice rock.' },
+  'twig': { id: 'twig', name: 'Dry Twig', type: ItemType.RESOURCE, value: 1, description: 'Small piece of wood.' },
+  'water_flask': { id: 'water_flask', name: 'Flask of Water', type: ItemType.RESOURCE, value: 1, description: 'Collected from a spring.' },
+  'wild_flower': { id: 'wild_flower', name: 'Wild Flower', type: ItemType.RESOURCE, value: 2, description: 'Pretty to look at.' },
+  'blueberries': { id: 'blueberries', name: 'Blueberries', type: ItemType.RESOURCE, value: 2, description: 'Small tart berries.' },
+  'cotton_boll': { id: 'cotton_boll', name: 'Cotton Boll', type: ItemType.RESOURCE, value: 2, description: 'Soft white fibers.' },
+  'redberries': { id: 'redberries', name: 'Redberries', type: ItemType.RESOURCE, value: 2, description: 'Sweet wild berries.' },
+  'ginger': { id: 'ginger', name: 'Wild Ginger', type: ItemType.RESOURCE, value: 3, description: 'Spicy root.' },
+  'mushroom_brown': { id: 'mushroom_brown', name: 'Brown Mushroom', type: ItemType.RESOURCE, value: 3, description: 'Common edible fungus.' },
+  'blackberries': { id: 'blackberries', name: 'Blackberries', type: ItemType.RESOURCE, value: 4, description: 'Staining fruit.' },
+  'hemp_fiber': { id: 'hemp_fiber', name: 'Hemp Fiber', type: ItemType.RESOURCE, value: 5, description: 'Strong natural fibers.' },
+  'moss': { id: 'moss', name: 'Cave Moss', type: ItemType.RESOURCE, value: 4, description: 'Damp vegetation.' },
+  'snape_grass': { id: 'snape_grass', name: 'Snape Grass', type: ItemType.RESOURCE, value: 8, description: 'Long grass used in herblore.' },
+  'ginseng': { id: 'ginseng', name: 'Ginseng Root', type: ItemType.RESOURCE, value: 10, description: 'Restores energy.' },
+  'honey_comb': { id: 'honey_comb', name: 'Honeycomb', type: ItemType.RESOURCE, value: 12, description: 'Sweet sticky wax.' },
+  'white_berries': { id: 'white_berries', name: 'White Berries', type: ItemType.RESOURCE, value: 15, description: 'Potent magical berries.' },
+  'silk_cocoons': { id: 'silk_cocoons', name: 'Silk Cocoons', type: ItemType.RESOURCE, value: 20, description: 'Delicate and strong.' },
+  'magic_dust': { id: 'magic_dust', name: 'Magic Dust', type: ItemType.RESOURCE, value: 15, description: 'Residue from magical entities.' },
+  'poison_ivy': { id: 'poison_ivy', name: 'Poison Ivy', type: ItemType.RESOURCE, value: 25, description: 'Dangerous to touch.' },
+  'mandrake': { id: 'mandrake', name: 'Mandrake Root', type: ItemType.RESOURCE, value: 50, description: 'Screams when pulled.' },
+};
+
+export const GATHERING_NODES: GatheringNodeDef[] = [
+  { id: 'gather_water', name: 'Fresh Spring', levelReq: 1, item: 'water_flask', xp: 4, interval: 1200 },
+  { id: 'gather_pebble', name: 'River Bank', levelReq: 1, item: 'pebble', xp: 5, interval: 1500 },
+  { id: 'gather_twig', name: 'Gather Twigs', levelReq: 1, item: 'twig', xp: 5, interval: 1500 },
+  { id: 'gather_flower', name: 'Pick Flowers', levelReq: 2, item: 'wild_flower', xp: 8, interval: 1800 },
+  { id: 'gather_blueberry', name: 'Blueberry Bush', levelReq: 3, item: 'blueberries', xp: 10, interval: 2000 },
+  { id: 'gather_cotton', name: 'Cotton Bush', levelReq: 4, item: 'cotton_boll', xp: 12, interval: 2200 },
+  { id: 'gather_ginger', name: 'Dig Ginger', levelReq: 5, item: 'ginger', xp: 14, interval: 2500 },
+  { id: 'gather_mushroom', name: 'Mushrooms', levelReq: 6, item: 'mushroom_brown', xp: 15, interval: 2200 },
+  { id: 'gather_redberry', name: 'Redberry Bush', levelReq: 8, item: 'redberries', xp: 18, interval: 2500 },
+  { id: 'gather_blackberry', name: 'Blackberry Bush', levelReq: 10, item: 'blackberries', xp: 20, interval: 2800 },
+  { id: 'gather_hemp', name: 'Hemp Plant', levelReq: 12, item: 'hemp_fiber', xp: 25, interval: 3000 },
+  { id: 'gather_moss', name: 'Scrape Moss', levelReq: 15, item: 'moss', xp: 28, interval: 3200 },
+  { id: 'gather_honey', name: 'Wild Beehive', levelReq: 18, item: 'honey_comb', xp: 35, interval: 3500, riskDamage: 2, riskChance: 0.1 },
+  { id: 'gather_snape', name: 'Snape Grass', levelReq: 22, item: 'snape_grass', xp: 40, interval: 4000 },
+  { id: 'gather_ginseng', name: 'Ginseng', levelReq: 25, item: 'ginseng', xp: 45, interval: 4500 },
+  { id: 'gather_silk', name: 'Silk Worms', levelReq: 30, item: 'silk_cocoons', xp: 55, interval: 5000 },
+  { id: 'gather_white', name: 'White Berries', levelReq: 40, item: 'white_berries', xp: 75, interval: 6000 },
+  { id: 'gather_ivy', name: 'Poison Ivy', levelReq: 50, item: 'poison_ivy', xp: 95, interval: 7000, riskDamage: 5, riskChance: 0.15 },
+  { id: 'gather_roots', name: 'Magic Roots', levelReq: 60, item: 'magic_dust', xp: 120, interval: 9000 },
+  { id: 'gather_mandrake', name: 'Mandrake', levelReq: 80, item: 'mandrake', xp: 200, interval: 12000, riskDamage: 20, riskChance: 0.5 },
+];
