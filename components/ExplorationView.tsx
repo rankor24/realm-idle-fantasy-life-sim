@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { GameState, SkillType, EffectType, Spell, MagicSchool } from '../types';
 import { getPlayerStats, getXpRequired } from '../utils/mechanics';
 import { ActiveEffectsBar } from './ActiveEffectsBar';
+import { Scene } from './Scene';
 import { SPELLS, GATHERING_NODES } from '../constants';
 
 interface Props {
@@ -26,6 +27,13 @@ export const ExplorationView: React.FC<Props> = ({ gameState, startExploration, 
   const enemy = combat.enemy;
   const isExploring = activeTask?.type === 'EXPLORATION';
   const isCombat = isExploring && exploration.status === 'COMBAT';
+
+  const sceneMode: 'idle' | 'travel' | 'gather' | 'combat' =
+    !isExploring ? 'idle'
+    : exploration.status === 'SEARCHING' ? 'travel'
+    : exploration.status === 'GATHERING' ? 'gather'
+    : exploration.status === 'COMBAT' ? 'combat'
+    : 'idle';
 
   const skillData = gameState.skills[SkillType.EXPLORATION];
   const xpReq = getXpRequired(skillData.level);
@@ -97,8 +105,10 @@ export const ExplorationView: React.FC<Props> = ({ gameState, startExploration, 
               </div>
 
               {/* Viewport */}
-              <div className="aspect-video w-full bg-black/60 rounded-xl border border-gray-700 relative overflow-hidden mb-8 flex items-center justify-center shadow-inner bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')]">
-                  
+              <div className="aspect-video w-full bg-black/60 rounded-xl border border-gray-700 relative overflow-hidden mb-8 shadow-inner">
+                  <Scene biome="woods" mode={sceneMode} attackProgress={combat.playerAttackProgress} />
+
+                  <div className="absolute inset-0 z-10 flex items-center justify-center">
                   {isExploring && exploration.status === 'SEARCHING' && (
                       <div className="text-center animate-fade-in">
                           <div className="text-6xl mb-4 animate-bounce">🌲</div>
@@ -130,12 +140,12 @@ export const ExplorationView: React.FC<Props> = ({ gameState, startExploration, 
 
                   {isCombat && enemy ? (
                       <div className="text-center w-full px-8 animate-in fade-in zoom-in duration-300">
-                          <div className="text-red-500 font-bold text-3xl mb-4 font-serif tracking-wide drop-shadow-lg">{enemy.name}</div>
-                          
-                          <div className="relative w-full max-w-xs mx-auto h-4 bg-gray-900 rounded-full border border-gray-700 overflow-hidden mb-2">
+                          <div className="inline-block text-red-400 font-bold text-lg mb-2 font-serif tracking-wide bg-black/30 px-3 py-0.5 rounded drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)]">{enemy.name}</div>
+
+                          <div className="relative w-full max-w-[170px] mx-auto h-2.5 bg-gray-900/80 rounded-full border border-gray-700 overflow-hidden mb-1">
                               <div className="absolute top-0 left-0 h-full bg-gradient-to-r from-red-600 to-red-500 transition-all duration-300 ease-out" style={{ width: `${(enemy.hp / enemy.maxHp) * 100}%` }}></div>
                           </div>
-                          <p className="text-sm font-mono text-gray-400">HP: {Math.ceil(enemy.hp)} / {enemy.maxHp}</p>
+                          <p className="text-xs font-mono text-gray-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">HP: {Math.ceil(enemy.hp)} / {enemy.maxHp}</p>
                           
                           {/* Enemy Debuffs */}
                           {enemy.activeDebuffs && enemy.activeDebuffs.length > 0 && (
@@ -169,6 +179,7 @@ export const ExplorationView: React.FC<Props> = ({ gameState, startExploration, 
                           <span className="text-gray-400 text-lg">The wilds await your discovery.</span>
                       </div>
                   )}
+                  </div>
               </div>
 
               {/* Attack Speed Visualizer (Combat Only) */}

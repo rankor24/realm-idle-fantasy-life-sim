@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { GameState, SkillType, EffectType, Spell, MagicSchool } from '../types';
 import { getPlayerStats, getXpRequired } from '../utils/mechanics';
 import { ActiveEffectsBar } from './ActiveEffectsBar';
+import { Scene } from './Scene';
 import { SPELLS } from '../constants';
 
 interface Props {
@@ -34,6 +35,9 @@ export const CombatView: React.FC<Props> = ({ gameState, startCombat, stopAction
   
   const isFighting = activeTask?.type === 'COMBAT';
   const enemy = combat.enemy;
+
+  const sceneMode: 'idle' | 'travel' | 'gather' | 'combat' =
+    !isFighting ? 'idle' : enemy ? 'combat' : 'travel';
 
   const skillData = gameState.skills[SkillType.COMBAT];
   const xpReq = getXpRequired(skillData.level);
@@ -108,18 +112,20 @@ export const CombatView: React.FC<Props> = ({ gameState, startCombat, stopAction
               </div>
 
               {/* Viewport */}
-              <div className="aspect-video w-full bg-black/60 rounded-xl border border-gray-700 relative overflow-hidden mb-8 flex items-center justify-center shadow-inner">
-                  
+              <div className="aspect-video w-full bg-black/60 rounded-xl border border-gray-700 relative overflow-hidden mb-8 shadow-inner">
+                  <Scene biome="cave" mode={sceneMode} attackProgress={combat.playerAttackProgress} />
+
+                  <div className="absolute inset-0 z-10 flex items-center justify-center">
                   {/* COMBAT VIEW */}
                   {isFighting ? (
                       enemy ? (
                           <div className="text-center w-full px-8 animate-in fade-in zoom-in duration-300">
-                              <div className="text-red-500 font-bold text-3xl mb-4 font-serif tracking-wide drop-shadow-lg">{enemy.name}</div>
-                              
-                              <div className="relative w-full max-w-xs mx-auto h-4 bg-gray-900 rounded-full border border-gray-700 overflow-hidden mb-2">
+                              <div className="inline-block text-red-400 font-bold text-lg mb-2 font-serif tracking-wide bg-black/30 px-3 py-0.5 rounded drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)]">{enemy.name}</div>
+
+                              <div className="relative w-full max-w-[170px] mx-auto h-2.5 bg-gray-900/80 rounded-full border border-gray-700 overflow-hidden mb-1">
                                   <div className="absolute top-0 left-0 h-full bg-gradient-to-r from-red-600 to-red-500 transition-all duration-300 ease-out" style={{ width: `${(enemy.hp / enemy.maxHp) * 100}%` }}></div>
                               </div>
-                              <p className="text-sm font-mono text-gray-400">HP: {Math.ceil(enemy.hp)} / {enemy.maxHp}</p>
+                              <p className="text-xs font-mono text-gray-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">HP: {Math.ceil(enemy.hp)} / {enemy.maxHp}</p>
                               
                               {/* Enemy Debuffs Bar */}
                               {enemy.activeDebuffs && enemy.activeDebuffs.length > 0 && (
@@ -166,6 +172,7 @@ export const CombatView: React.FC<Props> = ({ gameState, startCombat, stopAction
                         Floor {combat.dungeonLevel}
                     </div>
                   )}
+                  </div>
               </div>
 
               {/* Attack Speed Visualizer */}
